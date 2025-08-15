@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fourier Guess</title>
+    <script src="/fourier.js"></script>
+    <script src="/code.js"></script>
+    <script src="/game.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+    <div id="code">
+        <a class="sidemenu" id="createRoom" href="#span">create room</a>
+        <div>
+            <h1>Fourier Guess</h1>
+            <form id="codeForm" class="hstack">
+                <input autofocus type="text" name="code" autocomplete="off" class="left" placeholder="Invite Code" />
+                <button id="submitCode" type="submit" class="right">&rarr;</button>
+            </form>
+            <form id="nameForm" class="hidden rel">
+                <div class="hstack">
+                    <input autofocus type="text" name="name" class="left red" placeholder="Nickname" />
+                    <button id="submitName" type="submit" class="right red">&rarr;</button>
+                </div>
+                <span id="roomName" style="position: absolute; top: 3rem; left: 0; right: 0; text-align: center;">???</span>
+            </form>
+        </div>
+    </div>
+    <div id="lobby" class="hidden">
+        <h1 id="code">code</h1>
+    </div>
+    <div id="game" class="hidden">
+        <div class="sidemenu hidden" id="crownMenu">
+            <a href="#" id="startButton" style="color: var(--green)">Start</a>
+        </div>
+        <h1 id="word">waiting to start...</h1>
+        <div id="leaderboard"></div>
+        <div id="guessArea">
+            <form id="guessForm" class="hstack">
+                <input name="guess" autocomplete="off" type="text" placeholder="Guess" />
+                <h5 id="pointsEarned"></h5>
+            </form>
+        </div>
+        <canvas id="gameCanvas" class="backgroundCanvas">canvas unsupported</canvas>
+    </div>
+    </main>
+    <canvas id="backgroundCanvas" class="backgroundCanvas">archaic browser; canvas unsupported</canvas>
+</body>
+</html>

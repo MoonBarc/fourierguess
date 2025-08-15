@@ -1,0 +1,200 @@
+:root {
+    --mauve: #cba6f7;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+    --green: #a6e3a1;
+    --blue: #89b4fa;
+    --lavender: #b4befe;
+    --base: #1e1e2e;
+    --overlay: #6c7086;
+    --disabled: #45475a;
+    --text: #cdd6f4;
+    --accent: var(--blue);
+    --surface: #313244;
+}
+
+body, html {
+    margin: 0;
+    background-color: var(--base);
+    color: var(--text);
+    font-size: 125%;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+* {
+    font-family: serif;
+    box-sizing: border-box;
+}
+
+input {
+    background-color: var(--overlay);
+    padding: 0.25rem 0.5rem;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    font-size: 1.2rem;
+}
+
+button {
+    padding: 0.25rem 0.5rem;
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--base);
+    border-radius: 5px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: var(--disabled) !important;
+    cursor: default;
+    color: var(--text);
+    border-color: var(--overlay);
+}
+
+button.red {
+    background-color: var(--red);
+    border-color: var(--red);
+}
+
+input.red {
+    border-color: var(--red);
+}
+
+input.green {
+    border-color: var(--green);
+}
+
+/* this is counter-intuitive naming but it makes more sense in markup */
+.left {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.right {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.hstack {
+    display: flex;
+    flex-direction: row;
+}
+
+#code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#code h1 {
+    margin-top: 0;
+    text-align: center;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+#connecting {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+#connecting span {
+    animation: spin 5s linear infinite;
+    font-size: 3rem;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.backgroundCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+.wrong {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-10px); }
+    80% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes bye {
+    from { transform: translateY(0); }
+    to { transform: translateY(110%); }
+}
+
+.bye {
+    animation: bye 0.5s ease-in forwards;
+}
+
+.rel {
+    position: relative;
+}
+
+#word {
+    text-align: center;
+    letter-spacing: 2px;
+    font-family: monospace;
+}
+
+#guessArea {
+    position: fixed;
+    z-index: 1;
+    bottom: 2rem;
+    left: 50vw;
+    transform: translateX(-50%);
+    display: flex;
+    width: 20rem;
+    flex-direction: column;
+}
+
+#guessArea input {
+    width: 100%;
+    font-size: 1.75rem;
+}
+
+.sidemenu {
+    position: fixed;
+    bottom: 0.25rem;
+    left: 0.25rem;
+    z-index: 2;
+    color: var(--text);
+}
+
+#pointsEarned {
+    position: absolute;
+    bottom: -3.5rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+#leaderboard {
+    text-align: center;
+}

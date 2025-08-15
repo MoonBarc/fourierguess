@@ -1,0 +1,9 @@
+:8080
+
+handle /api* {
+    reverse_proxy :3233
+}
+
+file_server {
+    root ./web
+}
